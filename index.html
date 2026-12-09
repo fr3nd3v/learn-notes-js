@@ -1,49 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/style.css">
-    <title>piano</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172125">
+  <meta name="description" content="Короткие уроки по чтению нот и развитию слуха.">
+  <title>Нотка — тренажёр нот</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script type="module" src="./js/main.js"></script>
 </head>
 <body>
-    <div class="page">
-      
-            <div class="random-note">
-              
-            </div>
-            
-            <div class="fortepiano">
-                <div class="fortepiano__key key_white " data-note="C"></div>
-                <div class="fortepiano__key key_black" data-note="Db"></div>
-                <div class="fortepiano__key key_white" data-note="D"></div>
-                <div class="fortepiano__key key_black" data-note="Eb"></div>
-                <div class="fortepiano__key key_white" data-note="E"></div>
-                <div class="fortepiano__key key_white" data-note="F"></div>
-                <div class="fortepiano__key key_black" data-note="Gb"></div>
-                <div class="fortepiano__key key_white" data-note="G"></div>
-                <div class="fortepiano__key key_black" data-note="Ab"></div>
-                <div class="fortepiano__key key_white" data-note="A"></div>
-                <div class="fortepiano__key key_black" data-note="Bb"></div>
-                <div class="fortepiano__key key_white" data-note="B"></div>
-            </div>
-            <button id="startRandomNote" class="start-btn">start</button>
-            <audio id="C" src="/notes/C.mp3"></audio>
-            <audio id="Db" src="/notes/Db.mp3"></audio>
-            <audio id="D" src="/notes/D.mp3"></audio>
-            <audio id="E" src="/notes/E.mp3"></audio>
-            <audio id="Eb" src="/notes/Eb.mp3"></audio>
-            <audio id="F" src="/notes/F.mp3"></audio>
-            <audio id="Gb" src="/notes/Gb.mp3"></audio>
-            <audio id="G" src="/notes/G.mp3"></audio>
-            <audio id="Ab" src="/notes/Ab.mp3"></audio>
-            <audio id="A" src="/notes/A.mp3"></audio>
-            <audio id="Bb" src="/notes/Bb.mp3"></audio>
-            <audio id="B" src="/notes/B.mp3"></audio>
-            
-        
-        </div>
-    <script src="/js/main.js"></script>
+  <main class="shell">
+    <header>
+      <button class="brand plain" id="home" aria-label="Нотка, к урокам"><span aria-hidden="true">♪</span> Нотка</button>
+      <div class="stats"><span id="xp">0 XP</span><span id="streak">Серия: 0</span></div>
+    </header>
+    <section id="lessons">
+      <div class="intro">
+        <h1>Поймай ноту.</h1>
+        <p>Пять вопросов за урок. Читай ноты на стане или попробуй узнать их на слух.</p>
+      </div>
+      <h2>Уроки</h2>
+      <div id="lesson-list" class="lesson-list"></div>
+    </section>
+    <section id="quiz" hidden>
+      <div class="progress-row"><progress id="progress" value="0" max="5" aria-label="Прогресс урока"></progress><span id="count"></span></div>
+      <p class="muted" id="lesson-name"></p>
+      <h1 id="question" tabindex="-1"></h1>
+      <div id="prompt">
+        <img id="note-image" width="556" height="299" alt="Нота на нотном стане" hidden>
+        <button id="listen" type="button" class="primary" hidden>▶ Послушать ноту</button>
+      </div>
+      <p id="audio-status" role="status"></p>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" hidden>
+        <p id="feedback-text" role="status"></p>
+        <button type="button" class="primary" id="next">Дальше</button>
+      </div>
+    </section>
+    <section id="result" hidden>
+      <h1 id="result-title" tabindex="-1">Урок пройден</h1>
+      <p id="result-score"></p>
+      <div id="review" hidden><h2>Стоит повторить</h2><ul id="mistakes"></ul></div>
+      <div class="actions">
+        <button id="finish" type="button" class="primary">К урокам</button>
+        <button id="repeat" type="button">Повторить урок</button>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
